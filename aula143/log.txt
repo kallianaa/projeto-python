@@ -1,0 +1,4 @@
+ERRO: qualquer coisa (LogFileMixin)
+SUCESSO: Que legal (LogFileMixin)
+ERRO: qualquer coisa (LogFileMixin)
+SUCESSO: Que legal (LogFileMixin)
