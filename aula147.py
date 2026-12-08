@@ -4,27 +4,32 @@
 # https://docs.python.org/3/library/exceptions.html
 # Criando exceções (comum colocar Error ao final)
 # Levantando (raise) / Lançando (throw) exceções
+# Notas das exceptions em Python (add_notes, __notes__)
 # Relançando exceções
 # Adicionando notas em exceções (3.11.0)
 
 
 
 
-class MeuErro(Exception):
+class MeuError(Exception):
     pass
 
 class OutroError(Exception):
     pass
 
 def levantar():
-    exception_ = MeuErro('Mensagem de erro')
+    exception_ = MeuError('Mensagem de erro')
+    exception_.add_note('Olha a nota 1')
+    exception_.add_note('você errou isso')
     raise exception_
 
 try:
     levantar()
-except (MeuErro, ZeroDivisionError) as error:
+except (MeuError, ZeroDivisionError) as error:
     print(error.__class__.__name__)
     print(error.args)  # ('Mensagem de erro',)
     print()
-    exception_ = MeuErro('Mensagem de erro')
-    raise  # relançando a exceção
+    exception_ = OutroError('Vou lançar de novo')
+    exception_.__notes__ = error.__notes__.copy()
+    exception_.add_note('Mais uma nota')
+    raise exception_ from error
