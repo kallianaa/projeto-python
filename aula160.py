@@ -15,17 +15,21 @@ class Pessoa:
     sobrenome: str
     idade: int
 
-    @property
-    def nome_completo(self):
-        return f'{self.nome} {self.sobrenome}'
+    def __post_init__(self):
+        self.nome_completo = f'{self.nome} {self.sobrenome}'
 
-    @nome_completo.setter
-    def nome_completo(self, valor):
-        nome, *sobrenome = valor.split()
-        self.nome = nome
-        self.sobrenome = ' '.join(sobrenome)
+    # @property
+    # def nome_completo(self):
+    #     return f'{self.nome} {self.sobrenome}'
+
+    # @nome_completo.setter
+    # def nome_completo(self, valor):
+    #     nome, *sobrenome = valor.split()
+    #     self.nome = nome
+    #     self.sobrenome = ' '.join(sobrenome)
 
 if __name__ == '__main__':
     pessoa1 = Pessoa('Kalli', 'Silva', 31)
     pessoa2 = Pessoa('Kalli', 'Silva', 31)
     print(pessoa1 == pessoa2)  # True
+    print(pessoa1.nome_completo)  # Pessoa(nome='Kalli', sobrenome='Silva', idade=31)
