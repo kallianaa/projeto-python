@@ -6,14 +6,15 @@
 # doc: https://docs.python.org/3/library/dataclasses.html
 
 
-from dataclasses import dataclass, asdict, astuple
+from dataclasses import dataclass, asdict, astuple, field
 
 
-@dataclass(repr=False, order=True, frozen=True)
+@dataclass
 class Pessoa:
     nome: str
     sobrenome: str
-    # idade: int
+    idade: int = 0
+    enderecos: list[str] = field(default_factory=list)
 
     # def __post_init__(self):
     #     self.nome_completo = f'{self.nome} {self.sobrenome}'
