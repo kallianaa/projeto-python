@@ -6,17 +6,17 @@
 # doc: https://docs.python.org/3/library/dataclasses.html
 
 
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict, astuple
 
 
-@dataclass
+@dataclass(repr=False, order=True, frozen=True)
 class Pessoa:
     nome: str
     sobrenome: str
-    idade: int
+    # idade: int
 
-    def __post_init__(self):
-        self.nome_completo = f'{self.nome} {self.sobrenome}'
+    # def __post_init__(self):
+    #     self.nome_completo = f'{self.nome} {self.sobrenome}'
 
     # @property
     # def nome_completo(self):
@@ -29,7 +29,15 @@ class Pessoa:
     #     self.sobrenome = ' '.join(sobrenome)
 
 if __name__ == '__main__':
-    pessoa1 = Pessoa('Kalli', 'Silva', 31)
-    pessoa2 = Pessoa('Kalli', 'Silva', 31)
-    print(pessoa1 == pessoa2)  # True
-    print(pessoa1.nome_completo)  # Pessoa(nome='Kalli', sobrenome='Silva', idade=31)
+    # pessoa1 = Pessoa('Kalli', 'Silva', 31)
+    # pessoa2 = Pessoa('Kalli', 'Silva', 31)
+    # print(pessoa1 == pessoa2)  # True
+    # print(pessoa1.nome_completo)  # Pessoa(nome='Kalli', sobrenome='Silva', idade=31)
+    pessoa1 = Pessoa('Kalli', 'Silva')
+    lista = [Pessoa('A', 'Z'), Pessoa('A', 'B'), Pessoa('A', 'C')]
+    ordenada = sorted(lista, reverse=False, key=lambda pessoa: pessoa.sobrenome)
+    print(ordenada)
+    print(asdict(pessoa1).keys())
+    print(asdict(pessoa1).values())
+    print(asdict(pessoa1).items())
+    print(astuple(pessoa1)[0])
