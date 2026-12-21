@@ -1,6 +1,8 @@
 {
   "code-runner.runInTerminal": true,
   "code-runner.ignoreSelection": true,
+  "editor.fontFamily": "'Fira Code', Consolas, 'Dank Mono', 'Source Code Pro', 'Fira Code', Menlo, 'Inconsolata', 'Droid Sans Mono', 'DejaVu Sans Mono', 'Ubuntu Mono', 'Courier New', Courier, Monaco, monospace",
+  "editor.fontLigatures": true,
   "terminal.integrated.fontFamily": "",
   "[python]": {
     "editor.defaultFormatter": "ms-python.python",
@@ -30,7 +32,5 @@
   "python.analysis.diagnosticSeverityOverrides": {},
   // "python.defaultInterpreterPath": "./venv/bin/python",
   "python.analysis.typeCheckingMode": "strict",
-  "editor.fontFamily": "'Fira Code', Consolas, 'Dank Mono', 'Source Code Pro', 'Fira Code', Menlo, 'Inconsolata', 'Droid Sans Mono', 'DejaVu Sans Mono', 'Ubuntu Mono', 'Courier New', Courier, Monaco, monospace",
-  "editor.fontLigatures": true,
   "cSpell.enabled": true
 }
