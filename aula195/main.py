@@ -47,6 +47,8 @@ def make_edge_browser(*options: str) -> webdriver.Edge:
 
 
 if __name__ == '__main__':
+    TIME_TO_WAIT = 10
+
     # Example
     # options = '--headless', '--disable-gpu',
     options = ()
@@ -55,5 +57,13 @@ if __name__ == '__main__':
     # Como antes
     browser.get('https://www.google.com')
 
+    # Espere para encontrar o input
+    search_input = WebDriverWait(browser, TIME_TO_WAIT).until(
+        EC.presence_of_element_located(
+            (By.NAME, 'q')
+        )
+    )
+    search_input.send_keys('Hello World!')
+
     # Dorme por 10 segundos
-    sleep(10)
+    sleep(TIME_TO_WAIT)
