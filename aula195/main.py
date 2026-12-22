@@ -8,6 +8,7 @@ from time import sleep
 from selenium import webdriver
 from selenium.webdriver.edge.service import Service
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -55,7 +56,7 @@ if __name__ == '__main__':
     browser = make_edge_browser(*options)
 
     # Como antes
-    browser.get('https://www.google.com')
+    browser.get('https://www.bing.com/')
 
     # Espere para encontrar o input
     search_input = WebDriverWait(browser, TIME_TO_WAIT).until(
@@ -64,6 +65,11 @@ if __name__ == '__main__':
         )
     )
     search_input.send_keys('Hello World!')
+    search_input.send_keys(Keys.ENTER)
+
+    results = browser.find_element(By.ID, 'search')
+    links = results.find_elements(By.TAG_NAME, 'a')
+    links[0].click()
 
     # Dorme por 10 segundos
     sleep(TIME_TO_WAIT)
