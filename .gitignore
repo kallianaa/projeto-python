@@ -1,6 +1,6 @@
 __localcode
 .DS_Store
-chromedriver
+msedgedriver.exe
 mysql_206
 .env
 aula207_ola_django/static_files
